@@ -1,0 +1,43 @@
+models:
+  # Primary models
+  - name: "qwen-2.5-32b"
+    provider: "openrouter"
+    api_base: "https://openrouter.ai/api/v1"
+    role: "architect"
+    temperature: 0.2
+    max_tokens: 5000
+    context_window: 32768
+
+  - name: "qwq-32b-preview"
+    provider: "openrouter"
+    api_base: "https://openrouter.ai/api/v1"
+    role: "critic"
+    temperature: 0.3
+    max_tokens: 4000
+    context_window: 32768
+    reasoning: true
+
+  - name: "qwen-2.5-70b"
+    provider: "openrouter"
+    api_base: "https://openrouter.ai/api/v1"
+    role: "validator"
+    temperature: 0.15
+    max_tokens: 5000
+    context_window: 32768
+
+  # Fallback models
+  - name: "claude-3-7-sonnet"
+    provider: "anthropic"
+    role: "fallback"
+    temperature: 0.2
+    max_tokens: 7000
+    api_key_env: "ANTHROPIC_API_KEY"
+    context_window: 200000
+
+  - name: "gpt-4o"
+    provider: "openai"
+    role: "fallback"
+    temperature: 0.2
+    max_tokens: 4000
+    api_key_env: "OPENAI_API_KEY"
+    context_window: 128000

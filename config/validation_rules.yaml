@@ -1,0 +1,55 @@
+quality_gates:
+  planning_stage:
+    min_consensus_score: 0.90
+    max_hallucination_rate: 0.10
+    min_models_agreement: 0.80
+    required_validations:
+      - json_schema
+      - requirements_compliance
+      - logic_consistency
+      - cross_validation
+
+  design_stage:
+    max_tokens_per_task: 5000
+    safety_buffer_pct: 0.20
+    dag_checks:
+      - acyclic
+      - resolvable_dependencies
+
+  coding_stage:
+    layers:
+      core:
+        min_test_pass_rate: 0.80
+        required_checks:
+          - static_analysis
+          - basic_tests
+      mvp:
+        min_test_pass_rate: 0.85
+        min_line_coverage: 0.75
+        min_branch_coverage: 0.70
+        required_checks:
+          - static_analysis
+          - unit_tests
+          - integration_tests
+          - dependency_check
+      production:
+        min_test_pass_rate: 0.90
+        min_line_coverage: 0.90
+        min_branch_coverage: 0.85
+        max_critical_security_issues: 0
+        required_checks:
+          - static_analysis
+          - unit_tests
+          - integration_tests
+          - security_scan
+          - load_test
+          - coverage_check
+
+  finalization_stage:
+    max_project_map_tokens: 7000
+    required_language: "en"
+    required_sections:
+      - structure
+      - dependencies
+      - architecture
+      - metrics

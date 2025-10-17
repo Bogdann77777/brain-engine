@@ -1,0 +1,40 @@
+stages:
+  - name: Planning
+    description: Initial project planning and requirements gathering
+    sequence: 1
+    timeout_minutes: 5
+    retry_policy:
+      max_attempts: 3
+    quality_gates:
+      min_consensus_score: 0.90
+
+  - name: Design
+    description: System architecture and API design
+    sequence: 2
+    timeout_minutes: 10
+    retry_policy:
+      max_attempts: 3
+    quality_gates:
+      max_tokens_per_task: 5000
+      safety_buffer_pct: 0.20
+      dag_acyclic_required: true
+
+  - name: Coding
+    description: Implementation phase
+    sequence: 3
+    timeout_minutes: 30
+    retry_policy:
+      max_attempts: 2
+    quality_gates:
+      min_test_pass_rate: 0.80
+      max_security_issues: 0
+
+  - name: Finalization
+    description: Testing, documentation, and deployment preparation
+    sequence: 4
+    timeout_minutes: 15
+    retry_policy:
+      max_attempts: 3
+    quality_gates:
+      min_test_coverage: 0.90
+      documentation_required: true

@@ -19,10 +19,16 @@ class Task(Base):
     __tablename__ = "tasks"
 
     id = Column(PgUUID(as_uuid=True), primary_key=True, default=uuid4)
-    user_id = Column(PgUUID(as_uuid=True), ForeignKey("users.id"))
+    user_id = Column(PgUUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    name = Column(Text, nullable=False)
+    description = Column(Text, nullable=True)
+    priority = Column(Text, nullable=True)
     status = Column(PgEnum(TaskStatus), default=TaskStatus.PENDING)
+    metadata_ = Column(Text, name="metadata", nullable=True)
     context = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True)
+    error = Column(Text, nullable=True)
     
     user = relationship("User", back_populates="tasks")
 
@@ -32,4 +38,4 @@ class Task(Base):
     )
     
     def __repr__(self):
-        return f"<Task(id={self.id}, status={self.status})>"
+        return f"<Task(id={self.id}, name={self.name}, status={self.status})>"

@@ -1,12 +1,13 @@
 from datetime import datetime, timedelta
 from typing import Optional
+import os
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from fastapi.security import OAuth2PasswordBearer
 
 # Configuration should come from environment variables in production
-SECRET_KEY = "your-secret-key"  # TODO: Move to .env
+SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -35,3 +36,7 @@ def decode_token(token: str) -> Optional[dict]:
         return payload
     except JWTError:
         return None
+
+def verify_api_key(api_key: str) -> bool:
+    """Verify the provided API key against the SECRET_KEY"""
+    return api_key == SECRET_KEY
